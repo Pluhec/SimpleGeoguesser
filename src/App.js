@@ -1,23 +1,16 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import MapComponent from './components/MapComponent';
+import InfoPanel from './components/InfoPanel';
+import './index.css';
 
 function App() {
+  const [locationData, setLocationData] = useState(null);
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <h1>GeoGuesser Game</h1>
+      <MapComponent setLocationData={setLocationData} />
+      {locationData && <InfoPanel locationData={locationData} />}
     </div>
   );
 }
